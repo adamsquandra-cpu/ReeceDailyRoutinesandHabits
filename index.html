@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reece's Button Jar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal: #1E40AF;
+    --royal-deep: #14267A;
+    --royal-bright: #3B82F6;
+    --royal-soft: #DBEAFE;
+    --royal-glow: rgba(59, 130, 246, 0.35);
+    --black: #0A0A0A;
+    --ink: #111827;
+    --gray-900: #1F2937;
+    --gray-700: #374151;
+    --gray-500: #6B7280;
+    --gray-400: #9CA3AF;
+    --gray-300: #D1D5DB;
+    --gray-200: #E5E7EB;
+    --gray-100: #F3F4F6;
+    --gray-50: #F9FAFB;
+    --white: #FFFFFF;
+    --green: #16A34A;
+    --green-soft: #DCFCE7;
+    --yellow: #EAB308;
+    --yellow-soft: #FEF9C3;
+    --red: #DC2626;
+    --red-soft: #FEE2E2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background:
+      radial-gradient(circle at 10% -10%, rgba(30, 64, 175, 0.08), transparent 40%),
+      radial-gradient(circle at 110% 10%, rgba(10, 10, 10, 0.06), transparent 50%),
+      var(--gray-50);
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 18px 80px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--royal-deep) 0%, var(--royal) 50%, var(--black) 100%);
+    border-radius: 24px;
+    padding: 32px 28px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(20, 38, 122, 0.4);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px; pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; position: relative; z-index: 1;
+  }
+  .badge .dot {
+    width: 6px; height: 6px; background: var(--royal-bright);
+    border-radius: 50%; box-shadow: 0 0 8px var(--royal-bright);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 0.95; letter-spacing: -0.02em;
+    margin-top: 16px; position: relative; z-index: 1;
+    text-transform: uppercase;
+  }
+  h1 .accent { color: var(--royal-bright); }
+  .subtitle {
+    margin-top: 12px; font-size: 14px;
+    color: rgba(255,255,255,0.72);
+    max-width: 480px; line-height: 1.5;
+    position: relative; z-index: 1;
+  }
+
+  /* ===== JAR + STATS ===== */
+  .jar-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 24px; padding: 28px;
+    margin-top: 20px; display: grid;
+    grid-template-columns: 200px 1fr; gap: 28px;
+    align-items: center;
+  }
+  .jar-svg-wrap { position: relative; height: 220px; }
+  .jar-svg { width: 100%; height: 100%; display: block; }
+  .jar-count-overlay {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -40%);
+    text-align: center; pointer-events: none;
+  }
+  .jar-count-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 38px; line-height: 1;
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .jar-count-label {
+    font-size: 9px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--white);
+    margin-top: 4px; opacity: 0.85;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .stats { display: flex; flex-direction: column; gap: 14px; }
+  .stat-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat {
+    flex: 1; min-width: 130px;
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .stat-label {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--gray-500);
+    font-weight: 700; margin-bottom: 4px;
+  }
+  .stat-value {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 26px; color: var(--black); line-height: 1;
+  }
+  .stat.highlight {
+    background: var(--royal); color: var(--white); border-color: var(--royal);
+  }
+  .stat.highlight .stat-label { color: rgba(255,255,255,0.7); }
+  .stat.highlight .stat-value { color: var(--white); }
+
+  /* ===== REWARDS ===== */
+  .rewards-section {
+    margin-top: 28px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 24px 22px;
+  }
+  .rewards-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 18px; flex-wrap: wrap; gap: 8px;
+  }
+  .rewards-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px; text-transform: uppercase; letter-spacing: -0.01em;
+  }
+  .rewards-sub {
+    font-size: 12px; color: var(--gray-500); font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .rewards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .reward-card {
+    background: var(--gray-50);
+    border: 2px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .reward-card.unlocked {
+    background: linear-gradient(135deg, var(--royal-soft), var(--white));
+    border-color: var(--royal);
+    box-shadow: 0 8px 20px -10px var(--royal-glow);
+  }
+  .reward-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .reward-cost {
+    font-size: 11px; color: var(--gray-500);
+    font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .reward-card.unlocked .reward-cost { color: var(--royal); }
+  .reward-bar {
+    height: 6px; background: var(--gray-200);
+    border-radius: 999px; overflow: hidden; margin-bottom: 10px;
+  }
+  .reward-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--royal) 0%, var(--royal-bright) 100%);
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .reward-redeem {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: var(--gray-200);
+    color: var(--gray-500);
+    transition: all 0.2s;
+  }
+  .reward-card.unlocked .reward-redeem {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .reward-card.unlocked .reward-redeem:hover {
+    background: var(--royal-deep);
+    transform: translateY(-1px);
+  }
+  .reward-redeem:disabled { cursor: not-allowed; }
+
+  /* ===== TASK SECTIONS ===== */
+  .section {
+    margin-top: 24px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .section-head {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(to right, var(--gray-50), transparent);
+    border-bottom: 1px solid var(--gray-100);
+    cursor: pointer; user-select: none;
+  }
+  .section-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    background: var(--black);
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .section-titles { flex: 1; }
+  .section-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px; text-transform: uppercase;
+    color: var(--black); letter-spacing: -0.01em;
+  }
+  .section-title-sub {
+    font-size: 11px; color: var(--gray-500);
+    font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-top: 2px;
+  }
+  .section-points {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+    color: var(--royal);
+    background: var(--royal-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .toggle-icon {
+    width: 24px; height: 24px;
+    color: var(--gray-400);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .section.collapsed .toggle-icon { transform: rotate(-90deg); }
+  .section.collapsed .task-list { display: none; }
+  .task-list { padding: 8px 0; }
+
+  .task {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 24px;
+    border-left: 3px solid transparent;
+    transition: background 0.15s;
+  }
+  .task:hover { background: var(--gray-50); }
+
+  .task-info { flex: 1; }
+  .task-text {
+    font-size: 15px; font-weight: 600;
+    color: var(--gray-900); line-height: 1.3;
+  }
+  .task-hint {
+    font-size: 12px; color: var(--gray-500);
+    font-weight: 500; margin-top: 2px;
+  }
+  .task-pts {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    color: var(--royal);
+    background: var(--royal-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    min-width: 48px;
+    text-align: center;
+  }
+  .task.high-value .task-pts {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .btn-add, .btn-skip {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: grid; place-items: center;
+  }
+  .btn-add {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .btn-add:hover { background: var(--royal-deep); transform: scale(1.05); }
+  .btn-add:active { transform: scale(0.95); }
+  .btn-skip {
+    background: var(--gray-100);
+    color: var(--gray-500);
+  }
+  .btn-skip:hover { background: var(--red-soft); color: var(--red); }
+  .task.completed { background: var(--royal-soft); border-left-color: var(--royal); }
+  .task.completed .task-text {
+    color: var(--gray-500);
+    text-decoration: line-through;
+    text-decoration-color: var(--royal);
+  }
+  .task.completed .btn-add { background: var(--gray-300); cursor: default; }
+
+  /* ===== COUNTERS (bathroom) ===== */
+  .counter-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .counter-row:last-child { border-bottom: none; }
+  .counter-info { flex: 1; }
+  .counter-label {
+    font-size: 15px; font-weight: 700; color: var(--gray-900);
+  }
+  .counter-sub {
+    font-size: 12px; color: var(--gray-500);
+    font-weight: 500; margin-top: 2px;
+  }
+  .counter-display {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px;
+    background: var(--royal-soft);
+    color: var(--royal);
+    min-width: 56px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+  }
+
+  /* ===== SCHOOL CARD ===== */
+  .school-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px; padding: 18px 24px;
+  }
+  .school-btn {
+    padding: 16px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--gray-200);
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .school-btn-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .school-btn-pts {
+    font-size: 11px; color: var(--gray-500);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .school-btn.green:hover, .school-btn.green.active {
+    background: var(--green-soft); border-color: var(--green);
+  }
+  .school-btn.green.active .school-btn-name { color: var(--green); }
+  .school-btn.yellow:hover, .school-btn.yellow.active {
+    background: var(--yellow-soft); border-color: var(--yellow);
+  }
+  .school-btn.yellow.active .school-btn-name { color: #92400E; }
+  .school-btn.red:hover, .school-btn.red.active {
+    background: var(--red-soft); border-color: var(--red);
+  }
+  .school-btn.red.active .school-btn-name { color: var(--red); }
+
+  /* ===== DEDUCTIONS ===== */
+  .deductions {
+    margin-top: 24px;
+    background: var(--gray-900);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 22px 24px;
+  }
+  .deduct-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .deduct-sub {
+    font-size: 12px; color: var(--gray-400);
+    font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .deduct-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .deduct-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    font-family: 'Manrope', sans-serif;
+  }
+  .deduct-btn:hover { background: rgba(220,38,38,0.15); border-color: var(--red); }
+  .deduct-btn-label {
+    font-size: 13px; font-weight: 700; line-height: 1.2;
+  }
+  .deduct-btn-amt {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px; color: var(--red); margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== CONTROLS ===== */
+  .controls {
+    margin-top: 28px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+  }
+  .ctrl-btn {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ctrl-btn:hover {
+    background: var(--black); color: var(--white);
+    border-color: var(--black);
+  }
+  .ctrl-btn.danger:hover {
+    background: var(--red); border-color: var(--red);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--black); color: var(--white);
+    padding: 14px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 14px;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.4);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.positive { background: var(--royal); }
+  .toast.negative { background: var(--red); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 60px; }
+    .hero { padding: 24px 20px; }
+    .jar-card {
+      grid-template-columns: 1fr; gap: 18px;
+      padding: 22px 18px;
+    }
+    .jar-svg-wrap { height: 180px; max-width: 180px; margin: 0 auto; }
+    .section-head { padding: 16px 18px; gap: 12px; }
+    .task { padding: 12px 18px; gap: 10px; }
+    .counter-row { padding: 12px 18px; }
+    .school-options { padding: 14px 18px; }
+    .rewards-section { padding: 20px 16px; }
+    .deductions { padding: 18px 18px; }
+    .school-options { grid-template-columns: 1fr; }
+    .task-pts { min-width: 42px; font-size: 12px; padding: 4px 8px; }
+    .btn-add, .btn-skip { width: 32px; height: 32px; }
+  }
+
+  /* Falling button animation */
+  @keyframes drop {
+    0% { transform: translateY(-40px) scale(0.4); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .button-graphic {
+    animation: drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="badge"><span class="dot"></span> Daily Mission</span>
+    <h1>Reece's<br/>Button <span class="accent">Jar</span></h1>
+    <p class="subtitle">Earn buttons all day for doing the right thing. Save them up for rewards. Lose them when you don't follow through.</p>
+  </div>
+
+  <!-- JAR + STATS -->
+  <div class="jar-card">
+    <div class="jar-svg-wrap">
+      <svg class="jar-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Jar lid -->
+        <rect x="50" y="10" width="100" height="22" rx="4" fill="#0A0A0A"/>
+        <rect x="50" y="10" width="100" height="6" rx="2" fill="#1F2937"/>
+        <!-- Jar neck -->
+        <rect x="58" y="32" width="84" height="10" fill="#374151" opacity="0.3"/>
+        <!-- Jar body -->
+        <path d="M 40 42 Q 30 50 30 70 L 30 195 Q 30 210 50 210 L 150 210 Q 170 210 170 195 L 170 70 Q 170 50 160 42 Z"
+              fill="url(#jarGradient)" stroke="#1E40AF" stroke-width="2.5"/>
+        <!-- Glass shine -->
+        <path d="M 45 60 Q 42 80 42 130" stroke="rgba(255,255,255,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Buttons inside -->
+        <g id="buttons-graphic"></g>
+        <!-- Gradient -->
+        <defs>
+          <linearGradient id="jarGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15"/>
+            <stop offset="60%" stop-color="#1E40AF" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#14267A" stop-opacity="0.85"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="jar-count-overlay">
+        <div class="jar-count-num" id="jar-count">0</div>
+        <div class="jar-count-label">Buttons</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-row">
+        <div class="stat highlight">
+          <div class="stat-label">Today</div>
+          <div class="stat-value" id="today-points">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">This Week</div>
+          <div class="stat-value" id="week-points">0</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">Total Saved</div>
+          <div class="stat-value" id="total-points">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Day</div>
+          <div class="stat-value" id="day-name" style="font-size: 16px; padding-top: 6px;">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARDS -->
+  <div class="rewards-section">
+    <div class="rewards-head">
+      <div class="rewards-title">Rewards Shop</div>
+      <div class="rewards-sub">Spend your buttons</div>
+    </div>
+    <div class="rewards-grid" id="rewards-grid"></div>
+  </div>
+
+  <!-- ===== MORNING ROUTINE ===== -->
+  <section class="section" data-section="morning">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">1</div>
+      <div class="section-titles">
+        <div class="section-title">Morning Routine</div>
+        <div class="section-title-sub">Get ready for the day</div>
+      </div>
+      <div class="section-points">+44</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="task-list">
+      <!-- Face & Teeth -->
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Wash face</div><div class="task-hint">Warm water and soap</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Eyes are clear</div><div class="task-hint">No crust in either eye</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Brush teeth</div><div class="task-hint">Top, bottom, front, back</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Wipe mouth</div><div class="task-hint">No toothpaste left over</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Floss</div><div class="task-hint">Between every tooth</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Mouthwash</div><div class="task-hint">Swish and spit</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <!-- Skin -->
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Lotion and oil</div><div class="task-hint">Arms, legs, and face</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <!-- Hair -->
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Spray hair with water</div><div class="task-hint">All over</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Pull afro out</div><div class="task-hint">Stretch it tall</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Apply Blue Magic and Uncle Jimmy</div><div class="task-hint">Work it through</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Brush edges and around</div><div class="task-hint">Smooth it down</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Sponge for curls</div><div class="task-hint">Twist them in</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <!-- Dress -->
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Put on clothes</div><div class="task-hint">Socks, pants, shirt</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Put on shoes</div><div class="task-hint">Both feet, tied or strapped</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Check yourself in the mirror</div><div class="task-hint">Looking sharp?</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <!-- Cleanup -->
+      <div class="task" data-points="3"><div class="task-info"><div class="task-text">Pick up your room</div><div class="task-hint">Bed made, floor clear</div></div><div class="task-pts">+3</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="3"><div class="task-info"><div class="task-text">Clean the bathroom</div><div class="task-hint">Put all products away</div></div><div class="task-pts">+3</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Read a book (bonus)</div><div class="task-hint">While waiting for Mommy</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== SCHOOL ===== -->
+  <section class="section" data-section="school">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">2</div>
+      <div class="section-titles">
+        <div class="section-title">School Day</div>
+        <div class="section-title-sub">How was your day?</div>
+      </div>
+      <div class="section-points">+25</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="school-options">
+      <button class="school-btn green" data-points="25" onclick="setSchool(this, 25)">
+        <div class="school-btn-name">Green</div>
+        <div class="school-btn-pts">+25</div>
+      </button>
+      <button class="school-btn yellow" data-points="0" onclick="setSchool(this, 0)">
+        <div class="school-btn-name">Yellow</div>
+        <div class="school-btn-pts">0 pts</div>
+      </button>
+      <button class="school-btn red" data-points="-10" onclick="setSchool(this, -10)">
+        <div class="school-btn-name">Red</div>
+        <div class="school-btn-pts">−10</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== AFTERNOON READING ===== -->
+  <section class="section" data-section="reading">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">3</div>
+      <div class="section-titles">
+        <div class="section-title">Reading Lessons</div>
+        <div class="section-title-sub">Big point items</div>
+      </div>
+      <div class="section-points">+40</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="task-list">
+      <div class="task high-value" data-points="20"><div class="task-info"><div class="task-text">Reading Lesson 1</div><div class="task-hint">Complete the whole lesson</div></div><div class="task-pts">+20</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this, 10)" title="Skipped">−</button></div></div>
+      <div class="task high-value" data-points="20"><div class="task-info"><div class="task-text">Reading Lesson 2</div><div class="task-hint">Bonus second lesson</div></div><div class="task-pts">+20</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== BATHROOM TRACKER ===== -->
+  <section class="section" data-section="bathroom">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">4</div>
+      <div class="section-titles">
+        <div class="section-title">Bathroom Habits</div>
+        <div class="section-title-sub">Every single time</div>
+      </div>
+      <div class="section-points">+2 each</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="task-list">
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Flushed the toilet <span id="flush-count" style="color:var(--royal); font-family:'Archivo Black';">(0)</span></div><div class="task-hint">Tap + every time you flush</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="counterAdd(this, 'flush', 2)">+</button><button class="btn-skip" onclick="counterMinus(this, 'flush', 3)" title="Forgot">−</button></div></div>
+      <div class="task" data-points="2"><div class="task-info"><div class="task-text">Washed hands <span id="wash-count" style="color:var(--royal); font-family:'Archivo Black';">(0)</span></div><div class="task-hint">Tap + every time after the bathroom</div></div><div class="task-pts">+2</div><div class="task-actions"><button class="btn-add" onclick="counterAdd(this, 'wash', 2)">+</button><button class="btn-skip" onclick="counterMinus(this, 'wash', 3)" title="Forgot">−</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== DINNER ===== -->
+  <section class="section" data-section="dinner">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">5</div>
+      <div class="section-titles">
+        <div class="section-title">Dinner Time</div>
+        <div class="section-title-sub">Eat and clean up</div>
+      </div>
+      <div class="section-points">+15</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="task-list">
+      <div class="task" data-points="10"><div class="task-info"><div class="task-text">Eat your dinner</div><div class="task-hint">Finish what's on your plate</div></div><div class="task-pts">+10</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't eat">−</button></div></div>
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Clean up after eating</div><div class="task-hint">Plate to the sink, wipe spot</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== EVENING / BEDTIME ===== -->
+  <section class="section" data-section="evening">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-num">6</div>
+      <div class="section-titles">
+        <div class="section-title">Bedtime Routine</div>
+        <div class="section-title-sub">Wind down right</div>
+      </div>
+      <div class="section-points">+20</div>
+      <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="task-list">
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Put pillows back neatly</div><div class="task-hint">Living room couch</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Fold throw blanket</div><div class="task-hint">Neat folds, on the couch</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Brush teeth (bedtime)</div><div class="task-hint">Same as morning, top and bottom</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+      <div class="task" data-points="5"><div class="task-info"><div class="task-text">Get dressed for bed</div><div class="task-hint">Pajamas on, dirty clothes in hamper</div></div><div class="task-pts">+5</div><div class="task-actions"><button class="btn-add" onclick="awardTask(this)">+</button><button class="btn-skip" onclick="skipTask(this)" title="Didn't do it">−</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== DEDUCTIONS ===== -->
+  <div class="deductions">
+    <div class="deduct-title">Oops Zone</div>
+    <div class="deduct-sub">Lose buttons for choices that don't follow the rules</div>
+    <div class="deduct-grid">
+      <button class="deduct-btn" onclick="deduct(5, 'Tantrum / back talk')">
+        <div class="deduct-btn-label">Tantrum or back talk</div>
+        <div class="deduct-btn-amt">−5</div>
+      </button>
+      <button class="deduct-btn" onclick="deduct(3, 'Did not flush')">
+        <div class="deduct-btn-label">Forgot to flush</div>
+        <div class="deduct-btn-amt">−3</div>
+      </button>
+      <button class="deduct-btn" onclick="deduct(3, 'Did not wash hands')">
+        <div class="deduct-btn-label">Skipped handwash</div>
+        <div class="deduct-btn-amt">−3</div>
+      </button>
+      <button class="deduct-btn" onclick="deduct(2, 'Skipped a task')">
+        <div class="deduct-btn-label">Skipped a chore</div>
+        <div class="deduct-btn-amt">−2</div>
+      </button>
+      <button class="deduct-btn" onclick="deduct(5, 'Did not listen')">
+        <div class="deduct-btn-label">Didn't listen</div>
+        <div class="deduct-btn-amt">−5</div>
+      </button>
+      <button class="deduct-btn" onclick="deduct(10, 'Big oops')">
+        <div class="deduct-btn-label">Big oops</div>
+        <div class="deduct-btn-amt">−10</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== CONTROLS ===== -->
+  <div class="controls">
+    <button class="ctrl-btn" onclick="newDay()">New Day</button>
+    <button class="ctrl-btn danger" onclick="resetWeek()">Reset Week</button>
+    <button class="ctrl-btn danger" onclick="resetEverything()">Reset Everything</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== STATE =====
+  const STORAGE_KEY = 'reece-button-jar-v1';
+  let state = loadState();
+
+  function defaultState() {
+    return {
+      total: 0,
+      today: 0,
+      week: 0,
+      lastDate: todayString(),
+      tasksCompleted: {},
+      schoolDay: null,
+      counters: { flush: 0, wash: 0 }
+    };
+  }
+
+  function todayString() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  }
+  function dayName() {
+    return new Date().toLocaleDateString('en-US', { weekday: 'long' });
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const s = JSON.parse(saved);
+        // If the date changed, roll over the day
+        if (s.lastDate !== todayString()) {
+          s.today = 0;
+          s.lastDate = todayString();
+          s.tasksCompleted = {};
+          s.schoolDay = null;
+          s.counters = { flush: 0, wash: 0 };
+        }
+        return Object.assign(defaultState(), s);
+      }
+    } catch(e) {}
+    return defaultState();
+  }
+
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  // ===== REWARDS =====
+  const rewards = [
+    { name: 'Park Trip', cost: 100 },
+    { name: 'Go Bouncing', cost: 200 },
+    { name: 'Gaming Time', cost: 300 },
+    { name: 'Small Toy', cost: 500 },
+    { name: 'Large Toy', cost: 800 }
+  ];
+
+  function renderRewards() {
+    const grid = document.getElementById('rewards-grid');
+    grid.innerHTML = rewards.map(r => {
+      const unlocked = state.total >= r.cost;
+      const pct = Math.min(100, (state.total / r.cost) * 100);
+      return `
+        <div class="reward-card ${unlocked ? 'unlocked' : ''}">
+          <div class="reward-name">${r.name}</div>
+          <div class="reward-cost">${r.cost} buttons</div>
+          <div class="reward-bar"><div class="reward-bar-fill" style="width:${pct}%"></div></div>
+          <button class="reward-redeem" ${unlocked ? '' : 'disabled'} onclick="redeem(${r.cost}, '${r.name}')">
+            ${unlocked ? 'Redeem' : `${r.cost - state.total} to go`}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function redeem(cost, name) {
+    if (state.total < cost) return;
+    if (!confirm(`Spend ${cost} buttons on ${name}?`)) return;
+    state.total -= cost;
+    saveState();
+    update();
+    showToast(`Redeemed: ${name}!`, 'positive');
+  }
+
+  // ===== ACTIONS =====
+  function awardTask(btn) {
+    const task = btn.closest('.task');
+    if (task.classList.contains('completed')) return;
+    const pts = parseInt(task.dataset.points, 10);
+    addPoints(pts);
+    task.classList.add('completed');
+    showToast(`+${pts} buttons!`, 'positive');
+    // Track for the day
+    const taskText = task.querySelector('.task-text').textContent.trim();
+    state.tasksCompleted[taskText] = true;
+    saveState();
+  }
+
+  function skipTask(btn, customDeduct) {
+    const task = btn.closest('.task');
+    const deductAmt = customDeduct || 2;
+    addPoints(-deductAmt);
+    showToast(`−${deductAmt} buttons`, 'negative');
+  }
+
+  function counterAdd(btn, type, pts) {
+    state.counters[type] = (state.counters[type] || 0) + 1;
+    addPoints(pts);
+    document.getElementById(`${type}-count`).textContent = `(${state.counters[type]})`;
+    showToast(`+${pts} buttons!`, 'positive');
+    saveState();
+  }
+
+  function counterMinus(btn, type, pts) {
+    addPoints(-pts);
+    showToast(`−${pts} buttons`, 'negative');
+  }
+
+  function setSchool(btn, pts) {
+    // Reset previous if any
+    document.querySelectorAll('.school-btn').forEach(b => b.classList.remove('active'));
+    // If they had selected before, undo the previous points
+    if (state.schoolDay !== null) {
+      addPoints(-state.schoolDay, true);
+    }
+    btn.classList.add('active');
+    state.schoolDay = pts;
+    addPoints(pts);
+    if (pts > 0) showToast(`+${pts} buttons! Great day!`, 'positive');
+    else if (pts < 0) showToast(`${pts} buttons`, 'negative');
+    else showToast('Yellow day — no points', 'negative');
+    saveState();
+  }
+
+  function deduct(amount, reason) {
+    addPoints(-amount);
+    showToast(`−${amount} buttons: ${reason}`, 'negative');
+  }
+
+  function addPoints(amount, silent) {
+    state.total += amount;
+    state.today += amount;
+    state.week += amount;
+    if (state.total < 0) state.total = 0;
+    saveState();
+    update();
+  }
+
+  // ===== UPDATE UI =====
+  function update() {
+    document.getElementById('jar-count').textContent = state.total;
+    document.getElementById('today-points').textContent = state.today;
+    document.getElementById('week-points').textContent = state.week;
+    document.getElementById('total-points').textContent = state.total;
+    document.getElementById('day-name').textContent = dayName();
+    document.getElementById('flush-count').textContent = `(${state.counters.flush || 0})`;
+    document.getElementById('wash-count').textContent = `(${state.counters.wash || 0})`;
+    renderButtons();
+    renderRewards();
+    // Restore school selection
+    if (state.schoolDay !== null) {
+      document.querySelectorAll('.school-btn').forEach(b => {
+        if (parseInt(b.dataset.points, 10) === state.schoolDay) b.classList.add('active');
+      });
+    }
+  }
+
+  function renderButtons() {
+    const g = document.getElementById('buttons-graphic');
+    g.innerHTML = '';
+    // Cap visual at 60 buttons; show stack up to that
+    const visualCount = Math.min(state.total, 60);
+    const colors = ['#3B82F6', '#1E40AF', '#14267A', '#0A0A0A', '#374151'];
+    for (let i = 0; i < visualCount; i++) {
+      const row = Math.floor(i / 6);
+      const col = i % 6;
+      const x = 50 + col * 17 + (row % 2 === 0 ? 0 : 8);
+      const y = 195 - row * 14 - Math.random() * 2;
+      const color = colors[i % colors.length];
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x);
+      c.setAttribute('cy', y);
+      c.setAttribute('r', 5.5);
+      c.setAttribute('fill', color);
+      c.setAttribute('stroke', '#0A0A0A');
+      c.setAttribute('stroke-width', '1');
+      c.setAttribute('opacity', '0.95');
+      c.setAttribute('class', 'button-graphic');
+      // Inner highlight
+      const h = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      h.setAttribute('cx', x - 1.5);
+      h.setAttribute('cy', y - 1.5);
+      h.setAttribute('r', 1.5);
+      h.setAttribute('fill', 'rgba(255,255,255,0.6)');
+      g.appendChild(c);
+      g.appendChild(h);
+    }
+  }
+
+  // ===== SECTIONS =====
+  function toggleSection(head) {
+    head.parentElement.classList.toggle('collapsed');
+  }
+
+  // ===== CONTROLS =====
+  function newDay() {
+    if (!confirm('Start a new day? Today\'s tasks will reset (your total buttons stay safe).')) return;
+    state.today = 0;
+    state.lastDate = todayString();
+    state.tasksCompleted = {};
+    state.schoolDay = null;
+    state.counters = { flush: 0, wash: 0 };
+    document.querySelectorAll('.task.completed').forEach(t => t.classList.remove('completed'));
+    document.querySelectorAll('.school-btn.active').forEach(b => b.classList.remove('active'));
+    saveState();
+    update();
+    showToast('New day started!', 'positive');
+  }
+
+  function resetWeek() {
+    if (!confirm('End the week? Your weekly count resets to zero. Total saved buttons stay.')) return;
+    state.week = 0;
+    saveState();
+    update();
+    showToast('New week!', 'positive');
+  }
+
+  function resetEverything() {
+    if (!confirm('Wipe everything? All buttons will be lost.')) return;
+    if (!confirm('Are you absolutely sure?')) return;
+    state = defaultState();
+    document.querySelectorAll('.task.completed').forEach(t => t.classList.remove('completed'));
+    document.querySelectorAll('.school-btn.active').forEach(b => b.classList.remove('active'));
+    saveState();
+    update();
+  }
+
+  // ===== TOAST =====
+  let toastTimer;
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // Restore completed task styles on load
+  function restoreCompleted() {
+    document.querySelectorAll('.task').forEach(task => {
+      const text = task.querySelector('.task-text').textContent.trim();
+      if (state.tasksCompleted[text]) task.classList.add('completed');
+    });
+  }
+
+  restoreCompleted();
+  update();
+</script>
+</body>
+</html>
